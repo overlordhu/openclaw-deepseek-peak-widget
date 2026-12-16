@@ -1,10 +1,18 @@
 # STATUS.md — deepseek-peak-widget
 
-Updated: 2026-11-07 18:20 Europe/Budapest
+Updated: 2026-12-16 01:42 Europe/Budapest
 
 ## State
 
-**LIVE in the Control UI + published to ClawHub (`@overlordhu/openclaw-deepseek-peak-widget` v1.0.0).**
+**LIVE in the Control UI + published to ClawHub (`@overlordhu/openclaw-deepseek-peak-widget` v1.1.0).**
+
+## v1.1.0 (2026-12-16)
+
+- Fixed the sidebar navigation icon: `icon: "chart"` was an invalid built-in icon
+  name (unknown → generic `plug`), changed to `icon: "barChart"`.
+- Rebuilt (content-hash `controlUi` bundle regenerated), 15/15 tests pass,
+  reinstalled (`openclaw plugins install . --force`), applied in the Gateway,
+  committed (`4c11c26`), pushed, and republished to ClawHub.
 
 ## Done
 

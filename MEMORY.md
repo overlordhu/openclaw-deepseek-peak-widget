@@ -58,6 +58,16 @@ with the official `openclaw plugins build`:
    errors on reinstall). Keep `openclaw` in devDependencies only.
 5. **`Custom plugin UI` lab** (`gateway.controlUi.experimental.customPlugins`) must
    be enabled for the native UI of a user-installed plugin.
+6. **Navigation `icon` must be a built-in registry name.** The Control UI icon
+   registry uses camelCase Lucide names (`barChart`, `activity`, `terminal`,
+   `bookOpenText`, `plug`, …). A bare `"chart"` is unknown → falls back to the
+   generic `plug` icon (no chart icon appears). Custom nav artwork is **SVG only**
+   (`controlUi.navigationIcon`, ≤16 KiB, self-contained) — PNG/GIF logos are not
+   accepted for sidebar icons.
+7. **Build toolchain drift.** `devDependencies.openclaw` (2026.11.1) is now older
+   than the gateway (2026.12.12); `npm run build` then refuses with a "schema 42 vs
+   22" error. Build with the gateway CLI instead:
+   `/home/openclaw/.npm-global/bin/openclaw plugins build --root .`.
 
 ## Deployment state (2026-11-07)
 
@@ -66,8 +76,10 @@ with the official `openclaw plugins build`:
   (valid SSL; 75 weekday holiday dates 2026–2029 + prices + sample banner).
 - Git remote: `git@github.com:overlordhu/openclaw-deepseek-peak-widget.git`,
   SSH key `/home/openclaw/.ssh/onewebai-github` (via `core.sshCommand`).
-- **Published on ClawHub**: `@overlordhu/openclaw-deepseek-peak-widget` v1.0.0
-  (`clawhub package publish . --family code-plugin --wait`). Install hint:
+- **Published on ClawHub**: `@overlordhu/openclaw-deepseek-peak-widget` **v1.1.0**
+  (2026-12-16: sidebar icon `chart`→`barChart`). Publish:
+  `clawhub package publish . --family code-plugin --wait` (install CLI via
+  `npm i -g clawhub` if missing; token already stored). Install hint:
   `openclaw plugins install clawhub:@overlordhu/openclaw-deepseek-peak-widget`.
 - Build/push: `npm run build`, `npx openclaw plugins install . --force`,
   `git push origin main`.
