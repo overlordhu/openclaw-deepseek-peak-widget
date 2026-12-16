@@ -64,10 +64,15 @@ with the official `openclaw plugins build`:
    generic `plug` icon (no chart icon appears). Custom nav artwork is **SVG only**
    (`controlUi.navigationIcon`, ≤16 KiB, self-contained) — PNG/GIF logos are not
    accepted for sidebar icons.
-7. **Build toolchain drift.** `devDependencies.openclaw` (2026.11.1) is now older
-   than the gateway (2026.12.12); `npm run build` then refuses with a "schema 42 vs
-   22" error. Build with the gateway CLI instead:
-   `/home/openclaw/.npm-global/bin/openclaw plugins build --root .`.
+7. **Build toolchain drift.** `devDependencies.openclaw` was pinned at install-time to
+   2026.11.1 while the gateway moved to 2026.12.12; `npm run build` refused with a
+   "schema 42 vs 22" error. **Resolved 2026-12-16**: dev-dep pinned to `^2026.12.12`
+   and lockfile refreshed, so `npm run build` works again.
+   **NB**: the npm-package `openclaw` (what `npm run build` uses) and the gateway's
+   git-install `openclaw` (via `/home/openclaw/.npm-global/bin/openclaw`) produce
+   *functionally identical* but hash-different `controlUi` bundles (different esbuild
+   minification naming). v1.1.0 was published from the git-install build (`3c85d068…`);
+   `npm run build` emits `db852216…`. Both contain the `barChart` fix.
 
 ## Deployment state (2026-11-07)
 
