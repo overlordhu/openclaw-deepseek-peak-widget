@@ -2,7 +2,7 @@
   "id": "deepseek-peak-widget",
   "name": "DeepSeek Peak/Off-Peak Widget",
   "description": "Always-visible sidebar widget showing DeepSeek peak/off-peak pricing.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "categories": [
     "finance-payments"
   ],
@@ -19,9 +19,9 @@
     "onStartup": true
   },
   "controlUi": {
-    "entry": "dist/control-ui/27fed249b407f1c784eafa37473cc8e5ea137927fbdb804763fbcb695bd7fb22/index.js",
+    "entry": "dist/control-ui/3c85d06882855ab96e40ab954d02fe65420fe7de8fbda4586d77e6f7cdeafc27/index.js",
     "styles": [
-      "dist/control-ui/27fed249b407f1c784eafa37473cc8e5ea137927fbdb804763fbcb695bd7fb22/index.css"
+      "dist/control-ui/3c85d06882855ab96e40ab954d02fe65420fe7de8fbda4586d77e6f7cdeafc27/index.css"
     ]
   },
   "contracts": {

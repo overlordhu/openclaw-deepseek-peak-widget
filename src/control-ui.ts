@@ -49,7 +49,7 @@ export default defineControlUiPlugin({
       id: "deepseek-peak-widget",
       label: "DeepSeek Pricing",
       page: { id: "deepseek-peak-widget" },
-      icon: "chart",
+      icon: "barChart",
     });
     host.ui.registerPage({
       id: "deepseek-peak-widget",
