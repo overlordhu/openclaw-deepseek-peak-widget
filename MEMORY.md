@@ -81,8 +81,8 @@ with the official `openclaw plugins build`:
   (valid SSL; 75 weekday holiday dates 2026–2029 + prices + sample banner).
 - Git remote: `git@github.com:overlordhu/openclaw-deepseek-peak-widget.git`,
   SSH key `/home/openclaw/.ssh/onewebai-github` (via `core.sshCommand`).
-- **Published on ClawHub**: `@overlordhu/openclaw-deepseek-peak-widget` **v1.1.0**
-  (2026-12-16: sidebar icon `chart`→`barChart`). Publish:
+- **Published on ClawHub**: `@overlordhu/openclaw-deepseek-peak-widget` **v1.1.1**
+  (2026-12-16: sidebar icon `chart`→`barChart`; v1.1.1 = npm-build hash sync). Publish:
   `clawhub package publish . --family code-plugin --wait` (install CLI via
   `npm i -g clawhub` if missing; token already stored). Install hint:
   `openclaw plugins install clawhub:@overlordhu/openclaw-deepseek-peak-widget`.

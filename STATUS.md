@@ -1,10 +1,20 @@
 # STATUS.md — deepseek-peak-widget
 
-Updated: 2026-12-16 01:42 Europe/Budapest
+Updated: 2026-12-16 02:08 Europe/Budapest
 
 ## State
 
-**LIVE in the Control UI + published to ClawHub (`@overlordhu/openclaw-deepseek-peak-widget` v1.1.0).**
+**LIVE in the Control UI + published to ClawHub (`@overlordhu/openclaw-deepseek-peak-widget` v1.1.1).**
+
+## v1.1.1 (2026-12-16)
+
+- Re-verified `chinesePublicHolidays` against the official 2027 State Council
+  notice (国办发明电〔2026〕10号, published 2026-11-05): **no changes** — the file's
+  2027 weekdays match exactly. 2026 official; 2028/2029 remain projected.
+- Republished from the npm-package build (`db852216…`, hash-sync vs the git-install
+  build `3c85d068…` used for v1.1.0). No functional change.
+- Reinstalled with `--accept-capabilities` (gateway now requires capability consent
+  on version change).
 
 ## v1.1.0 (2026-12-16)
 
