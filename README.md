@@ -127,19 +127,82 @@ You literally just glance at it. That's it.
 
 ## Installation
 
-1. Enable the **Custom plugin UI** Labs setting (Settings → Labs → Custom plugin UI,
-   or `gateway.controlUi.experimental.customPlugins = true`). Required for the
-   native sidebar page of a user-installed plugin.
-2. Build and install:
+1. Build and install:
    ```bash
    npm install
    npm run build          # tsc + openclaw plugins build
    npx openclaw plugins install . --force
    ```
-3. Hard-reload the Control UI browser tab.
-4. Click **"DeepSeek Pricing"** in the sidebar.
+2. Hard-reload the Control UI browser tab.
+3. Click **"DeepSeek Pricing"** in the sidebar.
 
 See [BUILD.md](BUILD.md) for full build/deploy/verify details.
+
+> **No Labs switch needed anymore.** Since OpenClaw **2026.12.18**, native UI
+> from user-installed plugins is **enabled by default**. The old
+> "Custom plugin UI" Labs setting is gone; the config key
+> `gateway.controlUi.experimental.customPlugins` is kept only as an advanced
+> **opt-out** (an explicit `false` stays off; `true` or omitted = native UI
+> on). On 2026.11.x–2026.12.17 you still need
+> `gateway.controlUi.experimental.customPlugins = true`.
+
+---
+
+## Troubleshooting: installed and enabled, but no sidebar icon
+
+Seen after a gateway update (notably 2026.12.18), while `openclaw plugins list`
+still shows the plugin as **enabled**. The icon silently disappears from the
+sidebar. What is going on:
+
+- Since 2026.12.18, native plugin browser assets are served only with
+  **per-viewer cookie authentication**. The Control UI fetches
+  `<basePath>/control-ui-config.json`, and the gateway replies with several
+  **large `Set-Cookie` plugin-asset auth grants** (one per plugin with native
+  UI; roughly 600–700 bytes each).
+- If the gateway is behind a **reverse proxy with small response-header
+  buffers**, those cookies overflow the buffer. nginx, for example, fails
+  with `upstream sent too big header` and returns **502** for
+  `control-ui-config.json`.
+- The browser then never receives the widget's asset grant, the module
+  activation fails with *"Couldn't authenticate native plugin assets.
+  Reconnect and try again."*, and the sidebar entry is never registered —
+  hence **no icon**, even though the plugin itself is healthy.
+- Only **user-installed** plugins with native browser UI are affected;
+  bundled plugins (e.g. Deep Research) don't use the cookie path, so they
+  keep working — a useful hint that this is the failure you're hitting.
+
+**How to diagnose:**
+
+```bash
+openclaw gateway call plugins.controlUi.status
+# failing entry looks like:
+#   "pluginId": "deepseek-peak-widget", "status": "failed",
+#   "error": "Couldn't authenticate native plugin assets. Reconnect and try again."
+```
+
+Also check the reverse-proxy access/error logs for `control-ui-config.json`
+returning 502 (nginx error: `upstream sent too big header`).
+
+**Fix (nginx example):** raise the proxy response-header buffers in the
+location that proxies the gateway:
+
+```nginx
+proxy_buffer_size 16k;
+proxy_buffers 8 16k;
+proxy_busy_buffers_size 32k;
+```
+
+Then `nginx -t && nginx -s reload`, and reload the Control UI tab (re-login
+if your auth layer's session expired in the meantime — an expired proxy/SSO
+session produces the same symptom via 302 redirects on the same endpoint).
+The widget should reappear within ~15 seconds (the UI retries the config
+fetch periodically).
+
+After browser-side changes, an explicit UI reload can also help:
+
+```bash
+openclaw gateway call plugins.controlUi.reload --params '{"pluginId":"deepseek-peak-widget"}'
+```
 
 ---
 

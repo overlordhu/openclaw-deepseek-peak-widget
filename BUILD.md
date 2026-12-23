@@ -4,10 +4,17 @@ How to rebuild, install, and update the plugin. Author: OverLord.
 
 ## Prerequisites
 
-- OpenClaw 2026.11.x (matches the `peerDependencies`/`build.openclawVersion`).
+- OpenClaw 2026.11.x+ (matches the `peerDependencies`/`build.openclawVersion`).
 - Node 24.16+ / 26.1+.
-- The **Custom plugin UI** lab enabled:
+- On OpenClaw **2026.11.x–2026.12.17**: enable the **Custom plugin UI** lab,
   `gateway.controlUi.experimental.customPlugins = true` (via `openclaw` tool → config.set).
+- On OpenClaw **2026.12.18+**: no Labs switch needed — native UI from
+  user-installed plugins is on by default. The key survives only as an
+  advanced opt-out (`false` = off; `true`/omitted = on).
+- If the gateway runs behind a reverse proxy, make sure its response-header
+  buffers can carry several large `Set-Cookie` plugin-asset auth grants on
+  `<basePath>/control-ui-config.json` (nginx defaults are too small; see the
+  troubleshooting section in README.md).
 
 ## Build
 

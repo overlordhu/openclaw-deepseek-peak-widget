@@ -1,10 +1,42 @@
 # STATUS.md — deepseek-peak-widget
 
-Updated: 2026-12-16 02:08 Europe/Budapest
+Updated: 2026-12-23 10:15 Europe/Budapest
 
 ## State
 
 **LIVE in the Control UI + published to ClawHub (`@overlordhu/openclaw-deepseek-peak-widget` v1.1.1).**
+
+## 2026-12-23 — invisible-icon incident (fixed)
+
+After the gateway update to 2026.12.18, the widget vanished from the sidebar
+while `plugins list` showed it enabled. Root cause chain:
+
+1. 2026.12.18 moved native plugin browser assets behind per-viewer cookie
+   auth; `control-ui-config.json` now issues 3 `Set-Cookie` plugin-auth
+   grants (~2 KB).
+2. nginx `proxy_buffer_size` default (4k) overflowed on those headers →
+   `upstream sent too big header` → 502 (nginx error log 2026-12-23 09:58:53).
+3. Separately, an expired Authelia session also 302-redirected the same
+   endpoint (transient same symptom).
+
+Diagnosis evidence: `openclaw gateway call plugins.controlUi.status` showed
+`deepseek-peak-widget → failed: "Couldn't authenticate native plugin assets.
+Reconnect and try again."` while bundled deep-research activated fine.
+
+Fix (OverLord approved by task; change to host nginx, not plugin): added to
+`/etc/nginx/conf.d/openclaw.conf` `/openclaw` location:
+`proxy_buffer_size 16k; proxy_buffers 8 16k; proxy_busy_buffers_size 32k;`
+Backup: `/etc/nginx/conf.d/openclaw.conf.bak-20261223_101102`
+(before sha256 d3bac011…; `nginx -t` ok, reloaded).
+
+After OverLord re-logged into Authelia, the browser re-fetched the config,
+received the cookie grants, and the widget activated: status now shows
+`deepseek-peak-widget → activated` (revision 29bf06b2…). OverLord confirmed
+the icon and page are visible again.
+
+Lesson: on every gateway update, re-check `plugins.controlUi.status` if a
+user-installed native-UI plugin disappears; bundled plugins don't use the
+cookie path, so only user-installed UI breaks on this failure mode.
 
 ## v1.1.1 (2026-12-16)
 
